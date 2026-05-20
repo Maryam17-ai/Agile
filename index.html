@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agiledistrict | Creative Agency</title>
+    <style>
+        /* ================================
+           AGILEDISTRICT - MAIN STYLES
+           ================================ */
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #ff4d00;
+            --dark: #0a0a0a;
+            --light: #ffffff;
+            --gray: #888888;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--dark);
+            color: var(--light);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Custom Cursor */
+        .cursor {
+            width: 20px;
+            height: 20px;
+            border: 1px solid var(--light);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            transition: transform 0.1s ease;
+            mix-blend-mode: difference;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 2rem 4rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            mix-blend-mode: difference;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .logo span {
+            color: var(--primary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 3rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--light);
+            text-decoration: none;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        #canvas-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 0 4rem;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: 8vw;
+            line-height: 0.9;
+            font-weight: 800;
+            letter-spacing: -3px;
+            text-transform: uppercase;
+        }
+
+        .hero h1 .line {
+            display: block;
+            overflow: hidden;
+        }
+
+        .hero h1 .line span {
+            display: inline-block;
+            transform: translateY(100%);
+            animation: slideUp 1s forwards;
+        }
+
+        .hero h1 .line:nth-child(2) span {
+            animation-delay: 0.2s;
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            color: var(--gray);
+            margin-top: 2rem;
+            max-width: 500px;
+            opacity: 0;
+            animation: fadeIn 1s forwards 0.5s;
+        }
+
+        .cta-button {
+            display: inline-block;
+            margin-top: 3rem;
+            padding: 1rem 3rem;
+            background: var(--primary);
+            color: var(--light);
+            text-decoration: none;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            opacity: 0;
+            animation: fadeIn 1s forwards 0.8s;
+        }
+
+        .cta-button:hover {
+            background: var(--light);
+            color: var(--dark);
+            transform: translateY(-5px);
+        }
+
+        /* Services Section */
+        .services {
+            padding: 10rem 4rem;
+            position: relative;
+            background: linear-gradient(to bottom, transparent, #0a0a0a);
+        }
+
+        .section-title {
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--primary);
+            margin-bottom: 3rem;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .service-card {
+            padding: 3rem;
+            border: 1px solid #222;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .service-card:hover {
+            border-color: var(--primary);
+            background: rgba(255, 77, 0, 0.05);
+        }
+
+        .service-number {
+            font-size: 4rem;
+            font-weight: 800;
+            color: #222;
+            margin-bottom: 1rem;
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .service-card p {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        /* Work Section */
+        .work {
+            padding: 10rem 4rem;
+        }
+
+        .work-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 4rem;
+            margin-top: 4rem;
+        }
+
+        .work-item {
+            position: relative;
+            overflow: hidden;
+            aspect-ratio: 16/10;
+            background: #111;
+        }
+
+        .work-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+            filter: grayscale(100%);
+        }
+
+        .work-item:hover img {
+            transform: scale(1.1);
+            filter: grayscale(0%);
+        }
+
+        .work-info {
+            position: absolute;
+            bottom: 2rem;
+            left: 2rem;
+            z-index: 10;
+        }
+
+        .work-info h3 {
+            font-size: 2rem;
+        }
+
+        .work-info p {
+            color: var(--gray);
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 10rem 4rem;
+            text-align: center;
+        }
+
+        .contact h2 {
+            font-size: 5vw;
+            font-weight: 800;
+            margin-bottom: 2rem;
+        }
+
+        .contact-button {
+            display: inline-block;
+            padding: 1.5rem 4rem;
+            border: 1px solid var(--light);
+            color: var(--light);
+            text-decoration: none;
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+        }
+
+        .contact-button:hover {
+            background: var(--light);
+            color: var(--dark);
+        }
+
+        /* Footer */
+        footer {
+            padding: 4rem;
+            border-top: 1px solid #222;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        footer p {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        /* Animations */
+        @keyframes slideUp {
+            to { transform: translateY(0); }
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav { padding: 1.5rem 2rem; }
+            .nav-links { display: none; }
+            .hero { padding: 0 2rem; }
+            .services-grid { grid-template-columns: 1fr; }
+            .work-grid { grid-template-columns: 1fr; }
+            .services, .work, .contact { padding: 5rem 2rem; }
+            footer { flex-direction: column; gap: 1rem; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Custom Cursor -->
+    <div class="cursor" id="cursor"></div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">AGILE<span>DISTRICT</span></div>
+        <ul class="nav-links">
+            <li><a href="#services">Services</a></li>
+            <li><a href="#work">Work</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- 3D Background -->
+    <div id="canvas-container"></div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>
+            <div class="line"><span>BUILDING</span></div>
+            <div class="line"><span>DIGITAL</span></div>
+            <div class="line" style="color: var(--primary);"><span>FUTURES</span></div>
+        </h1>
+        <p class="hero-subtitle">
+            We are a creative agency blending architecture principles with 
+            cutting-edge digital experiences. Innovation meets precision.
+        </p>
+        <a href="#contact" class="cta-button">Start Project →</a>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="section-title">What We Do</div>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-number">01</div>
+                <h3>Brand Architecture</h3>
+                <p>Building visual systems that scale. We create cohesive brand identities that resonate across every touchpoint.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-number">02</div>
+                <h3>Digital Experience</h3>
+                <p>Immersive web experiences using WebGL and modern technologies. We turn websites into interactive art.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-number">03</div>
+                <h3>Product Design</h3>
+                <p>User-centered design solutions that merge functionality with aesthetics. Every pixel serves a purpose.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Work Section -->
+    <section class="work" id="work">
+        <div class="section-title">Selected Work</div>
+        <div class="work-grid">
+            <div class="work-item">
+                <div class="work-info">
+                    <h3>Nexus Tower</h3>
+                    <p>Brand Identity / Web Design</p>
+                </div>
+            </div>
+            <div class="work-item">
+                <div class="work-info">
+                    <h3>Velocity Labs</h3>
+                    <p>Product Design / Development</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <h2>LET'S CREATE<br>TOGETHER</h2>
+        <a href="mailto:hello@agiledistrict.com" class="contact-button">Get In Touch</a>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="logo">AGILE<span>DISTRICT</span></div>
+        <p>© 2024 All Rights Reserved</p>
+        <p>New York • London • Tokyo</p>
+    </footer>
+
+    <!-- Three.js Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    
+    <script>
+        /* ================================
+           3D BACKGROUND ANIMATION
+           ================================ */
+        
+        // Scene Setup
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+        
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        document.getElementById('canvas-container').appendChild(renderer.domElement);
+
+        // Create Abstract Shape (Liquid Metal)
+        const geometry = new THREE.IcosahedronGeometry(2, 2);
+        const material = new THREE.MeshStandardMaterial({
+            color: 0x1a1a1a,
+            metalness: 0.9,
+            roughness: 0.1,
+            wireframe: true,
+            transparent: true,
+            opacity: 0.3
+        });
+        
+        const shape = new THREE.Mesh(geometry, material);
+        shape.position.set(3, 0, -2);
+        scene.add(shape);
+
+        // Second Shape (Solid)
+        const geometry2 = new THREE.BoxGeometry(1.5, 1.5, 1.5);
+        const material2 = new THREE.MeshStandardMaterial({
+            color: 0xff4d00,
+            metalness: 0.8,
+            roughness: 0.2
+        });
+        
+        const shape2 = new THREE.Mesh(geometry2, material2);
+        shape2.position.set(-3, 1, -3);
+        scene.add(shape2);
+
+        // Lighting
+        const ambientLight = new THREE.AmbientLight(0xffffff, 0.5);
+        scene.add(ambientLight);
+
+        const pointLight = new THREE.PointLight(0xff4d00, 2, 50);
+        pointLight.position.set(5, 5, 5);
+        scene.add(pointLight);
+
+        const pointLight2 = new THREE.PointLight(0x0066ff, 2, 50);
+        pointLight2.position.set(-5, -5, 5);
+        scene.add(pointLight2);
+
+        camera.position.z = 5;
+
+        // Mouse Interaction
+        let mouseX = 0;
+        let mouseY = 0;
+        let targetX = 0;
+        let targetY = 0;
+
+        const windowHalfX = window.innerWidth / 2;
+        const windowHalfY = window.innerHeight / 2;
+
+        document.addEventListener('mousemove', (event) => {
+            mouseX = (event.clientX - windowHalfX) / 1000;
+            mouseY = (event.clientY - windowHalfY) / 1000;
+        });
+
+        // Animation Loop
+        const clock = new THREE.Clock();
+
+        function animate() {
+            requestAnimationFrame(animate);
+            
+            const elapsedTime = clock.getElapsedTime();
+
+            // Rotate shapes
+            shape.rotation.y += 0.005;
+            shape.rotation.x += 0.003;
+            
+            // Wobbly effect for first shape
+            shape.scale.x = 1 + Math.sin(elapsedTime * 0.5) * 0.05;
+            shape.scale.y = 1 + Math.sin(elapsedTime * 0.5) * 0.05;
+            shape.scale.z = 1 + Math.sin(elapsedTime * 0.5) * 0.05;
+
+            // Rotate second shape
+            shape2.rotation.x += 0.01;
+            shape2.rotation.y += 0.01;
+
+            // Mouse follow effect (smoothed)
+            targetX = mouseX * 2;
+            targetY = mouseY * 2;
+            
+            shape.rotation.y += 0.05 * (targetX - shape.rotation.y);
+            shape.rotation.x += 0.05 * (targetY - shape.rotation.x);
+
+            renderer.render(scene, camera);
+        }
+
+        animate();
+
+        // Handle Window Resize
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+
+        /* ================================
+           CUSTOM CURSOR
+           ================================ */
+        
+        const cursor = document.getElementById('cursor');
+        
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX - 10 + 'px';
+            cursor.style.top = e.clientY - 10 + 'px';
+        });
+
+        // Hover effect on links
+        const links = document.querySelectorAll('a, .service-card, .work-item');
+        
+        links.forEach(link => {
+            link.addEventListener('mouseenter', () => {
+                cursor.style.transform = 'scale(2)';
+                cursor.style.background = 'rgba(255,255,255,0.1)';
+            });
+            link.addEventListener('mouseleave', () => {
+                cursor.style.transform = 'scale(1)';
+                cursor.style.background = 'transparent';
+            });
+        });
+
+        /* ================================
+           SMOOTH SCROLL REVEAL
+           ================================ */
+        
+        // Simple fade-in on scroll
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translate
